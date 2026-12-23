@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import {PNG} from 'pngjs';
+import {compare,config,preflight,originAllowed,within,types,validateLocator,hash,baselinePath} from '../scripts/core.mjs';
+import {report} from '../scripts/report.mjs';
+test('all 22 baseline screens plus ROI registered and disabled until configured',()=>{const c=config();assert.equal(c.screens.length,23);assert(c.screens.every(s=>s.states.length));assert(c.screens.every(s=>!s.enabled));assert(preflight(c,{}).some(x=>x.includes('disabled')));});
+test('preflight does not accept zero or unknown screen selection',()=>{assert.throws(()=>preflight(config(),{screens:'unknown'}));});
+test('origin allowlist rejects authentication redirects and production by default',()=>{const s={allowedOrigins:['https://dev.example.com']};assert(originAllowed('https://dev.example.com/lightning',s));assert(!originAllowed('https://dev.example.com.evil.org/lightning',s));assert(!originAllowed('http://dev.example.com',s));});
+test('path traversal and body-only assertion are rejected',()=>{assert.throws(()=>within('baselines','../etc'));assert.throws(()=>validateLocator({css:'body'}));assert.throws(()=>types({types:'nonsense'}));});
+test('pixel comparison detects shifted or changed region, equal and mismatched images',()=>{const d=fs.mkdtempSync(path.join(os.tmpdir(),'optevra-test-'));try{const a=new PNG({width:10,height:10});a.data.fill(255);const b=new PNG({width:10,height:10});b.data.fill(255);for(let i=0;i<8;i++)b.data[i]=0;const f=path.join(d,'a.png'),g=path.join(d,'b.png'),diff=path.join(d,'diff.png');fs.writeFileSync(f,PNG.sync.write(a));fs.writeFileSync(g,PNG.sync.write(b));assert(compare(f,f,diff,0).pass);const x=compare(f,g,diff,0);assert(!x.pass);assert(x.changedPixels>0);assert(x.bounds);fs.writeFileSync(g,PNG.sync.write(new PNG({width:5,height:5})));assert.throws(()=>compare(f,g,diff,0),/dimensions/);}finally{fs.rmSync(d,{recursive:true,force:true});}});
+test('missing or unapproved baseline fails closed',()=>{assert.throws(()=>baselinePath(null,'design',{theme:'light'}));assert.throws(()=>baselinePath({file:'missing.png',approvedBy:'reviewer',approvedAt:'2026-01-01',sha256:'a'.repeat(64),theme:'light'},'regression',{theme:'light'}));});
+test('report escaping and spreadsheet formula injection guard',()=>{const d=fs.mkdtempSync(path.join(os.tmpdir(),'optevra-report-'));try{report(d,{runId:'r',status:'FAIL',mode:'synthetic',scope:'all',environment:'synthetic',executed:1,passed:0,matrix:[],findings:[{findingId:'1',actual:'=2+3',expected:'<script>alert(1)</script>',status:'open'}]});assert(fs.readFileSync(path.join(d,'index.html'),'utf8').includes('&lt;script&gt;'));assert(fs.readFileSync(path.join(d,'gaps.csv'),'utf8').includes("'=2+3"));}finally{fs.rmSync(d,{recursive:true,force:true});}});

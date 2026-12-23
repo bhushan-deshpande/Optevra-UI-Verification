@@ -1,138 +1,1035 @@
 [
   {
-    "id": "onboarding",
-    "title": "Org Onboarding",
+    "id": "S01",
+    "title": "Connect Salesforce Org",
     "candidateLwc": "opOrgRegistrationWizard",
+    "sourcePath": "force-app/main/default/lwc/opOrgRegistrationWizard",
+    "candidatePdfPage": 2,
+    "mandatory": true,
     "enabled": false,
     "path": "",
-    "readySelector": "",
-    "references": {},
-    "checks": [],
+    "ready": null,
+    "owner": "Optevra UI owner",
     "states": [
-      "default"
-    ],
-    "testIds": [
-      "ONBOARDING-FUNC-01",
-      "ONBOARDING-VIS-01"
+      {
+        "id": "default",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      },
+      {
+        "id": "required-field",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      },
+      {
+        "id": "cancel",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      },
+      {
+        "id": "duplicate",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      },
+      {
+        "id": "permission-denied",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      }
     ]
   },
   {
-    "id": "command-centre",
-    "title": "Command Centre",
-    "candidateLwc": "opScanConsole",
+    "id": "S02",
+    "title": "Connect & Validate Org",
+    "candidateLwc": "opConnectionManager",
+    "sourcePath": "force-app/main/default/lwc/opConnectionManager",
+    "candidatePdfPage": 3,
+    "mandatory": true,
     "enabled": false,
     "path": "",
-    "readySelector": "",
-    "references": {},
-    "checks": [],
+    "ready": null,
+    "owner": "Optevra UI owner",
     "states": [
-      "default"
-    ],
-    "testIds": [
-      "COMMAND-CENTRE-FUNC-01",
-      "COMMAND-CENTRE-VIS-01"
+      {
+        "id": "default",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      },
+      {
+        "id": "validating",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      },
+      {
+        "id": "success",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      },
+      {
+        "id": "error",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      }
     ]
   },
   {
-    "id": "org-overview",
-    "title": "Org Overview",
-    "candidateLwc": "opWorkspaceHome",
+    "id": "S03",
+    "title": "Enterprise Org Portfolio",
+    "candidateLwc": "opPortfolioAnalytics",
+    "sourcePath": "force-app/main/default/lwc/opPortfolioAnalytics",
+    "candidatePdfPage": 4,
+    "mandatory": true,
     "enabled": false,
     "path": "",
-    "readySelector": "",
-    "references": {},
-    "checks": [],
+    "ready": null,
+    "owner": "Optevra UI owner",
     "states": [
-      "default"
-    ],
-    "testIds": [
-      "ORG-OVERVIEW-FUNC-01",
-      "ORG-OVERVIEW-VIS-01"
+      {
+        "id": "populated",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      },
+      {
+        "id": "empty",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      },
+      {
+        "id": "org-filter",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      },
+      {
+        "id": "error",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      }
     ]
   },
   {
-    "id": "assessment-dashboard",
-    "title": "Assessment Dashboard",
-    "candidateLwc": "opExecutiveDashboard",
+    "id": "S04",
+    "title": "Executive Overview",
+    "candidateLwc": "opExecutiveOverview",
+    "sourcePath": "force-app/main/default/lwc/opExecutiveOverview",
+    "candidatePdfPage": 5,
+    "mandatory": true,
     "enabled": false,
     "path": "",
-    "readySelector": "",
-    "references": {},
-    "checks": [],
+    "ready": null,
+    "owner": "Optevra UI owner",
     "states": [
-      "default"
-    ],
-    "testIds": [
-      "ASSESSMENT-DASHBOARD-FUNC-01",
-      "ASSESSMENT-DASHBOARD-VIS-01"
+      {
+        "id": "populated",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      },
+      {
+        "id": "empty",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      },
+      {
+        "id": "date-filter",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      }
     ]
   },
   {
-    "id": "assessment-details",
-    "title": "Assessment Details",
+    "id": "S05",
+    "title": "Assessment Catalog & Scan Launcher",
+    "candidateLwc": "opAssessmentCatalog",
+    "sourcePath": "force-app/main/default/lwc/opAssessmentCatalog",
+    "candidatePdfPage": 6,
+    "mandatory": true,
+    "enabled": false,
+    "path": "",
+    "ready": null,
+    "owner": "Optevra UI owner",
+    "states": [
+      {
+        "id": "default",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      },
+      {
+        "id": "running",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      },
+      {
+        "id": "completed",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      },
+      {
+        "id": "failed",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      }
+    ]
+  },
+  {
+    "id": "S06",
+    "title": "Assessment Evidence Detail",
     "candidateLwc": "opCategoryDrilldown",
+    "sourcePath": "force-app/main/default/lwc/opCategoryDrilldown",
+    "candidatePdfPage": 7,
+    "mandatory": true,
     "enabled": false,
     "path": "",
-    "readySelector": "",
-    "references": {},
-    "checks": [],
+    "ready": null,
+    "owner": "Optevra UI owner",
     "states": [
-      "default"
-    ],
-    "testIds": [
-      "ASSESSMENT-DETAILS-FUNC-01",
-      "ASSESSMENT-DETAILS-VIS-01"
+      {
+        "id": "populated",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      },
+      {
+        "id": "severity-filter",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      },
+      {
+        "id": "evidence",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      },
+      {
+        "id": "empty",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      }
     ]
   },
   {
-    "id": "impact-graph",
-    "title": "Impact Graph",
+    "id": "S07",
+    "title": "Runtime Intelligence",
+    "candidateLwc": "opRuntimeIntelligence",
+    "sourcePath": "force-app/main/default/lwc/opRuntimeIntelligence",
+    "candidatePdfPage": 8,
+    "mandatory": true,
+    "enabled": false,
+    "path": "",
+    "ready": null,
+    "owner": "Optevra UI owner",
+    "states": [
+      {
+        "id": "populated",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      },
+      {
+        "id": "empty",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      },
+      {
+        "id": "time-filter",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      },
+      {
+        "id": "error",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      }
+    ]
+  },
+  {
+    "id": "S08",
+    "title": "Change & Impact Graph",
     "candidateLwc": "opChangeImpactGraph",
+    "sourcePath": "force-app/main/default/lwc/opChangeImpactGraph",
+    "candidatePdfPage": 9,
+    "mandatory": true,
     "enabled": false,
     "path": "",
-    "readySelector": "",
-    "references": {},
-    "checks": [],
+    "ready": null,
+    "owner": "Optevra UI owner",
     "states": [
-      "default"
-    ],
-    "testIds": [
-      "IMPACT-GRAPH-FUNC-01",
-      "IMPACT-GRAPH-VIS-01"
+      {
+        "id": "populated",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      },
+      {
+        "id": "selected-node",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      },
+      {
+        "id": "empty",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      },
+      {
+        "id": "expanded",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      }
     ]
   },
   {
-    "id": "remediation",
-    "title": "Remediation Centre",
-    "candidateLwc": "opActionCenter",
+    "id": "S09",
+    "title": "Compliance & Data Governance",
+    "candidateLwc": "opComplianceAssurance",
+    "sourcePath": "force-app/main/default/lwc/opComplianceAssurance",
+    "candidatePdfPage": 10,
+    "mandatory": true,
     "enabled": false,
     "path": "",
-    "readySelector": "",
-    "references": {},
-    "checks": [],
+    "ready": null,
+    "owner": "Optevra UI owner",
     "states": [
-      "default"
-    ],
-    "testIds": [
-      "REMEDIATION-FUNC-01",
-      "REMEDIATION-VIS-01"
+      {
+        "id": "populated",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      },
+      {
+        "id": "framework-filter",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      },
+      {
+        "id": "evidence",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      },
+      {
+        "id": "empty",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      }
     ]
   },
   {
-    "id": "administration",
-    "title": "Administration",
+    "id": "S10",
+    "title": "Agentforce Governance",
+    "candidateLwc": "opAgentforceGovernance",
+    "sourcePath": "force-app/main/default/lwc/opAgentforceGovernance",
+    "candidatePdfPage": 11,
+    "mandatory": true,
+    "enabled": false,
+    "path": "",
+    "ready": null,
+    "owner": "Optevra UI owner",
+    "states": [
+      {
+        "id": "populated",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      },
+      {
+        "id": "empty",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      },
+      {
+        "id": "risk-filter",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      }
+    ]
+  },
+  {
+    "id": "S11",
+    "title": "License & Unused Seat Optimization",
+    "candidateLwc": "opLicenseOptimization",
+    "sourcePath": "force-app/main/default/lwc/opLicenseOptimization",
+    "candidatePdfPage": 12,
+    "mandatory": true,
+    "enabled": false,
+    "path": "",
+    "ready": null,
+    "owner": "Optevra UI owner",
+    "states": [
+      {
+        "id": "populated",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      },
+      {
+        "id": "empty",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      },
+      {
+        "id": "filter",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      }
+    ]
+  },
+  {
+    "id": "S12",
+    "title": "Governance Copilot",
+    "candidateLwc": "opGovernanceCopilot",
+    "sourcePath": "force-app/main/default/lwc/opGovernanceCopilot",
+    "candidatePdfPage": 13,
+    "mandatory": true,
+    "enabled": false,
+    "path": "",
+    "ready": null,
+    "owner": "Optevra UI owner",
+    "states": [
+      {
+        "id": "default",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      },
+      {
+        "id": "response",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      },
+      {
+        "id": "error",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      }
+    ]
+  },
+  {
+    "id": "S13",
+    "title": "Board Pack & Release Gate",
+    "candidateLwc": "opBoardPack",
+    "sourcePath": "force-app/main/default/lwc/opBoardPack",
+    "candidatePdfPage": 14,
+    "mandatory": true,
+    "enabled": false,
+    "path": "",
+    "ready": null,
+    "owner": "Optevra UI owner",
+    "states": [
+      {
+        "id": "default",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      },
+      {
+        "id": "evidence",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      },
+      {
+        "id": "gate-status",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      }
+    ]
+  },
+  {
+    "id": "S14.1",
+    "title": "Platform Administration",
     "candidateLwc": "opPlatformAdministration",
+    "sourcePath": "force-app/main/default/lwc/opPlatformAdministration",
+    "candidatePdfPage": 15,
+    "mandatory": true,
     "enabled": false,
     "path": "",
-    "readySelector": "",
-    "references": {},
-    "checks": [],
+    "ready": null,
+    "owner": "Optevra UI owner",
     "states": [
-      "default"
-    ],
-    "testIds": [
-      "ADMINISTRATION-FUNC-01",
-      "ADMINISTRATION-VIS-01"
+      {
+        "id": "default",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      },
+      {
+        "id": "settings",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      },
+      {
+        "id": "permission-denied",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      }
+    ]
+  },
+  {
+    "id": "S14.2",
+    "title": "Integration Administration",
+    "candidateLwc": "opIntegrationAdministration",
+    "sourcePath": "force-app/main/default/lwc/opIntegrationAdministration",
+    "candidatePdfPage": 16,
+    "mandatory": true,
+    "enabled": false,
+    "path": "",
+    "ready": null,
+    "owner": "Optevra UI owner",
+    "states": [
+      {
+        "id": "default",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      },
+      {
+        "id": "empty",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      },
+      {
+        "id": "error",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      }
+    ]
+  },
+  {
+    "id": "S14.3",
+    "title": "Metrics Enablement",
+    "candidateLwc": "opMetricsEnablement",
+    "sourcePath": "force-app/main/default/lwc/opMetricsEnablement",
+    "candidatePdfPage": 17,
+    "mandatory": true,
+    "enabled": false,
+    "path": "",
+    "ready": null,
+    "owner": "Optevra UI owner",
+    "states": [
+      {
+        "id": "default",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      },
+      {
+        "id": "filter",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      },
+      {
+        "id": "disabled",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      }
+    ]
+  },
+  {
+    "id": "S14.4",
+    "title": "Audit Logs",
+    "candidateLwc": "opAdministrationLogs",
+    "sourcePath": "force-app/main/default/lwc/opAdministrationLogs",
+    "candidatePdfPage": 18,
+    "mandatory": true,
+    "enabled": false,
+    "path": "",
+    "ready": null,
+    "owner": "Optevra UI owner",
+    "states": [
+      {
+        "id": "populated",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      },
+      {
+        "id": "filter",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      },
+      {
+        "id": "empty",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      }
+    ]
+  },
+  {
+    "id": "S14.5",
+    "title": "Auditor Evidence Vault",
+    "candidateLwc": "opEvidenceVault",
+    "sourcePath": "force-app/main/default/lwc/opEvidenceVault",
+    "candidatePdfPage": 19,
+    "mandatory": true,
+    "enabled": false,
+    "path": "",
+    "ready": null,
+    "owner": "Optevra UI owner",
+    "states": [
+      {
+        "id": "populated",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      },
+      {
+        "id": "empty",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      },
+      {
+        "id": "evidence",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      }
+    ]
+  },
+  {
+    "id": "S14.6",
+    "title": "AI Providers (BYOK)",
+    "candidateLwc": "opAiProviders",
+    "sourcePath": "force-app/main/default/lwc/opAiProviders",
+    "candidatePdfPage": 20,
+    "mandatory": true,
+    "enabled": false,
+    "path": "",
+    "ready": null,
+    "owner": "Optevra UI owner",
+    "states": [
+      {
+        "id": "default",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      },
+      {
+        "id": "empty",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      },
+      {
+        "id": "error",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      }
+    ]
+  },
+  {
+    "id": "S14.7",
+    "title": "Application Access",
+    "candidateLwc": "opApplicationAccess",
+    "sourcePath": "force-app/main/default/lwc/opApplicationAccess",
+    "candidatePdfPage": 21,
+    "mandatory": true,
+    "enabled": false,
+    "path": "",
+    "ready": null,
+    "owner": "Optevra UI owner",
+    "states": [
+      {
+        "id": "default",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      },
+      {
+        "id": "role-filter",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      },
+      {
+        "id": "permission-denied",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      }
+    ]
+  },
+  {
+    "id": "S14.8",
+    "title": "Data Retention Policy",
+    "candidateLwc": "opRetentionSettings",
+    "sourcePath": "force-app/main/default/lwc/opRetentionSettings",
+    "candidatePdfPage": 22,
+    "mandatory": true,
+    "enabled": false,
+    "path": "",
+    "ready": null,
+    "owner": "Optevra UI owner",
+    "states": [
+      {
+        "id": "default",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      },
+      {
+        "id": "legal-hold",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      },
+      {
+        "id": "validation-error",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      }
+    ]
+  },
+  {
+    "id": "S15",
+    "title": "Consumption & Resource Utilization",
+    "candidateLwc": "opConsumption",
+    "sourcePath": "force-app/main/default/lwc/opConsumption",
+    "candidatePdfPage": 23,
+    "mandatory": true,
+    "enabled": false,
+    "path": "",
+    "ready": null,
+    "owner": "Optevra UI owner",
+    "states": [
+      {
+        "id": "populated",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      },
+      {
+        "id": "empty",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      },
+      {
+        "id": "threshold",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      }
+    ]
+  },
+  {
+    "id": "ROI",
+    "title": "Remediation & ROI Advisor",
+    "candidateLwc": "opActionCenter",
+    "sourcePath": "force-app/main/default/lwc/opActionCenter",
+    "candidatePdfPage": null,
+    "mandatory": true,
+    "enabled": false,
+    "path": "",
+    "ready": null,
+    "owner": "Optevra UI owner",
+    "states": [
+      {
+        "id": "populated",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      },
+      {
+        "id": "filter",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      },
+      {
+        "id": "empty",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      },
+      {
+        "id": "detail",
+        "actions": [],
+        "checks": [],
+        "geometry": [],
+        "references": {},
+        "configured": false,
+        "fixture": null
+      }
     ]
   }
 ]

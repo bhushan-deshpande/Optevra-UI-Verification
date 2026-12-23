@@ -4,3 +4,9 @@ reports/
 backstop_data/
 playwright-report/
 test-results/
+config/local.json
+config/screens.local.json
+baselines/
+design/
+.env
+*.trace.zip
