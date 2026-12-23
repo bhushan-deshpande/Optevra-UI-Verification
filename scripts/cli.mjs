@@ -7,6 +7,7 @@ import {config,hash,read,write,exists,within,originAllowed,parseArgs,preflight,s
 import {execute,launch,ready} from './runner.mjs';
 import {demo} from './demo.mjs';
 import {correlate} from './correlate.mjs';
+import {sharedOrgLogin} from './org-connections.mjs';
 const prompt=async text=>{const rl=readline.createInterface({input:process.stdin,output:process.stdout});try{return await rl.question(text);}finally{rl.close();}};
 const arg=(a,k)=>{if(typeof a[k]!=='string'||!a[k])throw Error('--'+k+' is required');return a[k];};
 const print=({run,dir})=>{console.log(run.status+' | '+run.executed+' executed / '+run.passed+' passed | '+run.findings.length+' findings');console.log('Report: '+path.join(dir,'index.html'));if(run.status!=='PASS')process.exitCode=1;};
@@ -33,14 +34,25 @@ async function contract(c,a) {
  console.log('Initial state candidate saved. Add state-specific behaviour/geometry checks prior to sign-off.');
 }
 
-async function auth(c) {
+async function auth(c,a) {
   const s=c.settings;if(!originAllowed(s.url,s)||!['development','sandbox'].includes(s.environment)||!s.authReady)throw Error('Configure exact development/sandbox origins and authenticated app-ready locator');
   const browser=await launch(s,false);
   try{
     const ctx=await browser.newContext(),page=await ctx.newPage();
-    await page.goto(s.url,{waitUntil:'domcontentloaded'});
-    console.log('Sign in interactively, complete MFA and navigate to Optevra. Do not share credentials.');
-    await prompt('After the Optevra app is visible, press Enter: ');
+    if(a.org||a['org-id']){
+      if(!a.org||!a['org-id'])throw Error('Use both --org and --org-id for shared CLI authentication');
+      if(process.env.DEBUG||process.env.PWDEBUG)throw Error('Disable browser debug logging before shared authentication');
+      const session=sharedOrgLogin(arg(a,'org'),arg(a,'org-id'),s.url);
+      // The Salesforce frontdoor URL carries session material; do not trace or print it.
+      try{await page.goto(session,{waitUntil:'domcontentloaded'});await page.goto(s.url,{waitUntil:'domcontentloaded'});}
+      catch{throw Error('Shared browser sign-in failed; test the alias or use manual auth.');}
+      console.log('Shared CLI alias used. Confirm the actual Optevra app and authorized non-production org.');
+      if(await prompt('Type NON-PRODUCTION to confirm the app and org: ')!=='NON-PRODUCTION')throw Error('Environment not confirmed');
+    }else{
+      await page.goto(s.url,{waitUntil:'domcontentloaded'});
+      console.log('Sign in interactively, complete MFA and navigate to Optevra. Do not share credentials.');
+      await prompt('After the Optevra app is visible, press Enter: ');
+    }
     await ready(page,s,null);
     const dest=within('.auth',path.relative('.auth',s.authState));fs.mkdirSync(path.dirname(dest),{recursive:true,mode:0o700});
     await ctx.storageState({path:dest,indexedDB:true});fs.chmodSync(dest,0o600);console.log('Session saved locally; never commit or upload it.');
@@ -88,7 +100,7 @@ try {
  const [command,...rest]=process.argv.slice(2),a=parseArgs(rest),c=config();
  if(command==='setup')await setup(c);
  else if(command==='contract')await contract(c,a);
- else if(command==='auth')await auth(c);
+ else if(command==='auth')await auth(c,a);
  else if(command==='discover')await discover(c);
  else if(command==='preflight'){const errors=preflight(c,a);console.log(errors.length?errors.join('\n'):'Preflight passed');if(errors.length)process.exitCode=1;}
  else if(command==='verify'){
