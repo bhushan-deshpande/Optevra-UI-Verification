@@ -28,7 +28,25 @@ Run `npm run setup` for guided environment setup, or create ignored `config/loca
 npm run auth
 npm run discover
 ```
-The browser opens for interactive Salesforce login and MFA; navigate to the app and press Enter. Session remains in ignored .auth/state.json. Discovery writes candidates to reports/discovery/candidates.json; it does not approve routes. Renew auth on session expiry. Never copy authentication state to GitHub or share traces containing credentials/customer data.
+**Shared org connection (optional):** use Optevra Forge's local Org Connection Manager
+(`http://127.0.0.1:8080/connections`) to connect and test an alias, then run:
+
+```sh
+npm run auth -- --org qa-sandbox --org-id 00Dxxxxxxxxxxxxxxx
+npm run discover
+```
+
+Replace the placeholder with the actual 18-character org ID. Both tools must run
+under the same local OS account. Shared auth independently verifies the live org
+identity and Sandbox or Developer Edition type, the configured app origin and
+the Salesforce CLI session origin before creating the existing private Playwright
+storage state. No token is displayed or copied to a config file; never enable
+Playwright debug logging for this step. If CLI authorization expires, reconnect
+in the manager and repeat auth. If the org's host mapping or session cannot be
+verified, use existing manual browser auth; no fallback bypass is attempted.
+Do not use production or a shared workstation.
+
+Without the optional arguments, the browser opens for interactive Salesforce login and MFA; navigate to the app and press Enter. Session remains in ignored .auth/state.json. Discovery writes candidates to reports/discovery/candidates.json; it does not approve routes. Renew auth on session expiry. Never copy authentication state to GitHub or share traces containing credentials/customer data.
 
 ## 3. Confirm screen contracts
 For a single state, run `npm run contract -- --screen S03 --state populated` to create a guided initial contract, then add detailed state assertions. Alternatively, copy the relevant objects from config/screens.json to ignored config/screens.local.json (JSON array). Use config/contract.example.json as the field reference; all template identifiers must be replaced with observed values. Keep all candidate states and set configured=true for each state only after adding real checks, fixture, route, ready locator and safe actions; enable screen only after verification. Each action must explicitly declare readOnly:true after human review; state-changing workflows requiring record writes are manually tested using dedicated disposable fixture records outside this runner. Do not click deploy, scan, delete, email, grant-permission or destructive controls. Run discover when routes change. Mandatory screen/state omissions fail preflight. Candidate PDF page numbers and source mappings are not approved runtime facts.
