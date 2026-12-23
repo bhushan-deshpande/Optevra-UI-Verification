@@ -1,0 +1,10 @@
+import http from 'node:http';
+import {execute} from './runner.mjs';
+export async function demo(a={}){
+ const bad=!!a.bad;
+ const server=http.createServer((req,res)=>{res.writeHead(200,{'Content-Type':'text/html'});res.end(`<!doctype html><html lang="en"><head><title>Optevra fixture</title><style>body{font:18px Arial;margin:24px;color:#172337}button{padding:12px}#card{background:#C6A16A;padding:22px;width:${bad?'2200px':'300px'}}</style></head><body><main><h1>Portfolio fixture</h1>${bad?'':'<div data-testid="required-card" id="card">Known fixture metric</div>'}<button id="action" ${bad?'':'onclick="document.getElementById(\'state\').textContent=\'Updated\'"'}>Update fixture</button><p id="state">Initial</p>${bad?'<img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><div style="width:2200px">Overflow</div><script>throw new Error("Synthetic runtime defect")</script>':''}</main></body></html>`);});
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ const url='http://127.0.0.1:'+server.address().port;
+ const c={settings:{environment:'synthetic',url,allowedOrigins:[url],timeoutMs:3000,theme:'light',locale:'en-IN',timezone:'Asia/Kolkata',readinessBudgetMs:10000,interactionBudgetMs:5000,designThresholdPercent:5,regressionThresholdPercent:1,fixtures:[],exceptions:[],browserExecutable:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH||''},viewports:[{name:'desktop',width:1440,height:900},{name:'laptop',width:1280,height:800}],screens:[{id:'fixture',enabled:true,mandatory:true,path:'/',ready:{role:'heading',name:'Portfolio fixture'},candidateLwc:'synthetic',owner:'framework',states:[{id:'default',configured:true,actions:[{type:'click',locator:{role:'button',name:'Update fixture'},mutates:true}],checks:[{id:'card-present',locator:{testId:'required-card'},assert:'visible'},{id:'interaction',locator:{css:'#state'},assert:'text',value:'Updated'}],geometry:[{id:'card-size',locator:{testId:'required-card'},minWidth:100,maxHeight:200}]}]}]};
+ try{return await execute(c,{types:'functional,responsive,accessibility,runtime,performance'},'synthetic');}finally{await new Promise(r=>server.close(r));}
+}

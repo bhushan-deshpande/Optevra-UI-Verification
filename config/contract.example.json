@@ -1,0 +1,27 @@
+{
+  "id": "S03",
+  "title": "Enterprise Org Portfolio",
+  "candidateLwc": "opPortfolioAnalytics",
+  "sourcePath": "force-app/main/default/lwc/opPortfolioAnalytics",
+  "mandatory": true,
+  "enabled": true,
+  "path": "/lightning/n/CONFIRM_ACTUAL_TAB",
+  "ready": {"role": "heading", "name": "Enterprise Org Portfolio"},
+  "owner": "UI owner",
+  "states": [
+    {
+      "id": "populated",
+      "configured": true,
+      "fixture": "portfolio-readonly",
+      "actions": [],
+      "checks": [
+        {"id": "S03-FUNC-01", "locator": {"testId": "CONFIRM_ACTUAL_TEST_ID"}, "assert": "visible"}
+      ],
+      "geometry": [
+        {"id": "S03-GEO-01", "locator": {"testId": "CONFIRM_ACTUAL_TEST_ID"}, "minWidth": 100, "maxHeight": 400}
+      ],
+      "references": {},
+      "masks": []
+    }
+  ]
+}

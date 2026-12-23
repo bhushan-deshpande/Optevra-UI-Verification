@@ -1,0 +1,21 @@
+{
+  "environment": "development",
+  "url": "",
+  "allowedOrigins": [],
+  "authState": ".auth/state.json",
+  "authReady": null,
+  "authTimeoutMs": 180000,
+  "timeoutMs": 15000,
+  "theme": "light",
+  "timezone": "Asia/Kolkata",
+  "locale": "en-IN",
+  "designThresholdPercent": 5,
+  "regressionThresholdPercent": 1,
+  "readinessBudgetMs": 15000,
+  "interactionBudgetMs": 5000,
+  "reportRetentionDays": 14,
+  "fixtures": [],
+  "exceptions": [],
+  "browserExecutable": "",
+  "ignoreNetworkUrls": []
+}
