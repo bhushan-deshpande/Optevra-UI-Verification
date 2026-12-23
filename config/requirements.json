@@ -1,0 +1,86 @@
+[
+  {
+    "id": "G01",
+    "priority": "P0",
+    "title": "Screen-by-screen contracts",
+    "acceptance": "Config-driven test cases for every module, state, expected behaviour, locator, evidence and owner; no generic body-only assertion."
+  },
+  {
+    "id": "G02",
+    "priority": "P0",
+    "title": "PDF mapping",
+    "acceptance": "Approved page number, crop rectangle, viewport, app boundary, scaling policy, sign-off and immutable baseline hash."
+  },
+  {
+    "id": "G03",
+    "priority": "P0",
+    "title": "Semantic visual classification",
+    "acceptance": "Missing/shifted/overflowing component, typography, colour, icon, chart and density categories; measured deltas and review confidence."
+  },
+  {
+    "id": "G04",
+    "priority": "P0",
+    "title": "LWC source correlation",
+    "acceptance": "Stable component ID -> repository path; source inspection, confirmed vs suspected cause, exact change recommendation and retest."
+  },
+  {
+    "id": "G05",
+    "priority": "P0",
+    "title": "Fixture lifecycle",
+    "acceptance": "Dedicated test records, seed/verify/cleanup, idempotence, stable timestamps and non-production isolation."
+  },
+  {
+    "id": "G06",
+    "priority": "P0",
+    "title": "Authentication resilience",
+    "acceptance": "Least privilege, MFA-compatible interactive login, expiry detection, re-auth procedure, CI secret rotation and no token logs."
+  },
+  {
+    "id": "G07",
+    "priority": "P1",
+    "title": "Reporting schema",
+    "acceptance": "Finding ID, test ID, severity, expected/actual, evidence, LWC hint, confidence, owner, status, release and retest."
+  },
+  {
+    "id": "G08",
+    "priority": "P1",
+    "title": "False-positive controls",
+    "acceptance": "Dynamic content masking, known exceptions with owner/expiry, browser pinning, reviewed thresholds and baseline approval."
+  },
+  {
+    "id": "G09",
+    "priority": "P1",
+    "title": "Performance",
+    "acceptance": "Page readiness and interaction response measurement, trend tracking, agreed environment-specific budgets."
+  },
+  {
+    "id": "G10",
+    "priority": "P1",
+    "title": "CI/CD",
+    "acceptance": "Manual and post-deploy triggers, validation org isolation, protected secrets, artifact retention, fail closed and rerun."
+  },
+  {
+    "id": "G11",
+    "priority": "P0",
+    "title": "Self-validation",
+    "acceptance": "Controlled fixture app with missing element, layout shift, broken interaction, a11y defect, overflow and absent baseline."
+  },
+  {
+    "id": "G12",
+    "priority": "P1",
+    "title": "Traceability",
+    "acceptance": "Requirement -> screen/state -> test -> evidence -> finding -> fix -> retest -> release gate."
+  },
+  {
+    "id": "G13",
+    "priority": "P2",
+    "title": "Troubleshooting",
+    "acceptance": "Auth, selector, screenshot, PDF dimensions, browser dependency, noisy diff, CI and permissions playbooks."
+  },
+  {
+    "id": "G14",
+    "priority": "P2",
+    "title": "Maintenance",
+    "acceptance": "Pinned dependencies, Salesforce seasonal compatibility check, selector ownership, baseline versioning and review cadence."
+  }
+]

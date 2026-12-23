@@ -1,0 +1,6 @@
+node_modules/
+.auth/
+reports/
+backstop_data/
+playwright-report/
+test-results/

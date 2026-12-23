@@ -1,0 +1,138 @@
+[
+  {
+    "id": "onboarding",
+    "title": "Org Onboarding",
+    "candidateLwc": "opOrgRegistrationWizard",
+    "enabled": false,
+    "path": "",
+    "readySelector": "",
+    "references": {},
+    "checks": [],
+    "states": [
+      "default"
+    ],
+    "testIds": [
+      "ONBOARDING-FUNC-01",
+      "ONBOARDING-VIS-01"
+    ]
+  },
+  {
+    "id": "command-centre",
+    "title": "Command Centre",
+    "candidateLwc": "opScanConsole",
+    "enabled": false,
+    "path": "",
+    "readySelector": "",
+    "references": {},
+    "checks": [],
+    "states": [
+      "default"
+    ],
+    "testIds": [
+      "COMMAND-CENTRE-FUNC-01",
+      "COMMAND-CENTRE-VIS-01"
+    ]
+  },
+  {
+    "id": "org-overview",
+    "title": "Org Overview",
+    "candidateLwc": "opWorkspaceHome",
+    "enabled": false,
+    "path": "",
+    "readySelector": "",
+    "references": {},
+    "checks": [],
+    "states": [
+      "default"
+    ],
+    "testIds": [
+      "ORG-OVERVIEW-FUNC-01",
+      "ORG-OVERVIEW-VIS-01"
+    ]
+  },
+  {
+    "id": "assessment-dashboard",
+    "title": "Assessment Dashboard",
+    "candidateLwc": "opExecutiveDashboard",
+    "enabled": false,
+    "path": "",
+    "readySelector": "",
+    "references": {},
+    "checks": [],
+    "states": [
+      "default"
+    ],
+    "testIds": [
+      "ASSESSMENT-DASHBOARD-FUNC-01",
+      "ASSESSMENT-DASHBOARD-VIS-01"
+    ]
+  },
+  {
+    "id": "assessment-details",
+    "title": "Assessment Details",
+    "candidateLwc": "opCategoryDrilldown",
+    "enabled": false,
+    "path": "",
+    "readySelector": "",
+    "references": {},
+    "checks": [],
+    "states": [
+      "default"
+    ],
+    "testIds": [
+      "ASSESSMENT-DETAILS-FUNC-01",
+      "ASSESSMENT-DETAILS-VIS-01"
+    ]
+  },
+  {
+    "id": "impact-graph",
+    "title": "Impact Graph",
+    "candidateLwc": "opChangeImpactGraph",
+    "enabled": false,
+    "path": "",
+    "readySelector": "",
+    "references": {},
+    "checks": [],
+    "states": [
+      "default"
+    ],
+    "testIds": [
+      "IMPACT-GRAPH-FUNC-01",
+      "IMPACT-GRAPH-VIS-01"
+    ]
+  },
+  {
+    "id": "remediation",
+    "title": "Remediation Centre",
+    "candidateLwc": "opActionCenter",
+    "enabled": false,
+    "path": "",
+    "readySelector": "",
+    "references": {},
+    "checks": [],
+    "states": [
+      "default"
+    ],
+    "testIds": [
+      "REMEDIATION-FUNC-01",
+      "REMEDIATION-VIS-01"
+    ]
+  },
+  {
+    "id": "administration",
+    "title": "Administration",
+    "candidateLwc": "opPlatformAdministration",
+    "enabled": false,
+    "path": "",
+    "readySelector": "",
+    "references": {},
+    "checks": [],
+    "states": [
+      "default"
+    ],
+    "testIds": [
+      "ADMINISTRATION-FUNC-01",
+      "ADMINISTRATION-VIS-01"
+    ]
+  }
+]

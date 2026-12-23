@@ -1,0 +1,28 @@
+name: Optevra verification
+on: [workflow_dispatch]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      OPTEVRA_URL: ${{ secrets.OPTEVRA_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Restore test session
+        env:
+          AUTH_B64: ${{ secrets.OPTEVRA_AUTH_STATE_B64 }}
+        run: mkdir -p .auth && echo "$AUTH_B64" | base64 -d > .auth/state.json
+      - run: npm run selftest
+      - run: npm run verify
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: optevra-verification
+          path: |
+            reports/
+            playwright-report/
+            test-results/
